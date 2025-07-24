@@ -53,3 +53,21 @@ Follow your domain registrar's guide to changing your domain's nameservers (for 
 ![a successfully set up Domains settings page](https://github.com/user-attachments/assets/43ead008-3be8-41d3-87ee-8ac5ea7612dc)
 
 You can more domains if you'd like, just remember you need to add two entries (the domain, and the subdomain wildcard) and change the domain to use Vercel nameservers.
+
+# Configuring this project to work with your domains
+
+This section will go through configuring this project to use your PostgreSQL database and Discord OAuth application. In your Vercel project's Settings page, click "Environment Variables" on the left sidebar.
+
+You will need to look at this project's [`.env.example file`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/.env.example) to see what keys and values you need to put into Vercel's "Environment Variables" page. Click the "Add Another" button below the row of textboxes to add all the required keys.
+
+You should see something like this with the exact keys, but different values based on your own PostgreSQL server and Discord application credentials:
+
+![the new environment variables panel before saving](https://github.com/user-attachments/assets/7639a7c4-229c-4b1c-8858-4db57f3b34f3)
+
+Click "Save". You should see your keys get saved and your values get redacted. Click the eye icon to reveal the values. Make sure they're correct! 
+
+At the bottom left, you might see a prompt asking you to redeploy your project.
+
+![saved keys and a blue prompt asking to redeploy project](https://github.com/user-attachments/assets/fb645eb4-d713-42a0-8a84-5037667ee0f5)
+
+
