@@ -13,7 +13,7 @@ Click **OAuth** on the sidebar. Note down the **Client ID** somewhere. Under **C
 
 Scroll down to the Redirects section. Click "Add Redirect" and enter `https://<the domain you're deploying>/api/auth/callback/discord` in the textbox that appears. (if you'd like to run this project locally, add `http://localhost:3000/api/auth/callback/discord` to the list as well). Click the "Save Changes" button toward the bottom right. You should see something like this:
 
-<img width="1216" height="668" alt="image" src="https://github.com/user-attachments/assets/e202105d-d27a-46af-a6db-9ca64bf32c24" />
+![img](https://github.com/user-attachments/assets/e202105d-d27a-46af-a6db-9ca64bf32c24)
 
 > [!NOTE]
 > You don't have to use Discord for user sign ins. This project uses Auth.js, letting you use Google, GitHub, and many more OAuth providers. You can also restrict user sign ins to just people in your organization. Refer to the [OAuth Providers](https://authjs.dev/getting-started/authentication/oauth) and [Restricting user access to the app](https://authjs.dev/guides/restricting-user-access) pages on the Auth.js site if you'd like to learn more. You can find this project's Auth.js config in [`./internals/auth.ts`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/internals/auth.ts).
