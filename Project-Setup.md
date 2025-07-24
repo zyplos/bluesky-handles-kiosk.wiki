@@ -1,5 +1,11 @@
-If you'd like to set this project up for your own domains, you'll first need a PostgreSQL server set up, secured, and ready to take remote connections. The rest of the things we'll need, we'll go through step by step. This guide will go through the following:
+If you'd like to set this project up for your own domains, you'll first need a PostgreSQL server set up, secured, and ready to take remote connections. The rest of the things we'll need, we'll go through step by step.
 
+> [!IMPORTANT]
+> Part of this guide will be importing your domain to use on Vercel. It will require changing your domain's nameservers to allow Vercel to capture all subdomain traffic on your domain, letting this project respond to Bluesky's request to verify that a handle actually belongs to a domain its under.
+>
+> You can recreate your domain's DNS records in Vercel's DNS Records editor, but if this is a dealbreaker, you can deploy this project on your own infrastructure. Just make sure your nginx or Apache config is set so that this project can capture subdomain requests and can respond to things needed by [`./middleware.ts`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/middleware.ts).
+
+This guide will go through the following things that are required:
 - Creating an application in the Discord Developer Portal
 - Deploying this project to Vercel
 - Importing domains to Vercel
@@ -28,4 +34,22 @@ You'll be asked to create a new git repository for your deployment. This will be
 
 ## Importing domains to Vercel
 
-If you're still on the previous page, click "Add Domain" to be taken to the domains your Vercel deployment is associated with.
+If you're still on the previous page, click "Add Domain" to be taken to the domains your Vercel deployment is associated with. Otherwise, find the project you just deployed by going to your team's dashboard. Click on it and click "Settings" at the end of the top navbar tabs. Click "Domains" on the left sidebar. You should see something like this:
+
+![the domain settings page for your Vercel project in its default state](https://github.com/user-attachments/assets/dfbf7db4-4d60-46bd-b52c-769fcdf49b72)
+
+Click the "Add Domain" button on the right. Leave "Connect to an environment: Production" as is. You'll need to add 2 domains:
+- `<the domain you're using> (i.e. example.com)`
+- `*.<your domain> (i.e. *.example.com)`
+
+You should see something like this:
+
+![the domain settings page pending nameserver verification](https://github.com/user-attachments/assets/33b67e90-6d31-4368-862c-da7b8629e2c6)
+
+As mentioned at the beginning of the guide, **you will need to use Vercel's nameservers for the domain you're setting up for this project**. This lets this project respond to Bluesky's requests to verify that a handle is under a domain. If you've set up any custom DNS records in your domain's registrar (MX records, CNAMEs, custom Minecraft ips, etc.) take note of them so you can recreate them in Vercel's DNS Records editor (found in the "Domains" tab on your team's dashboard home).
+
+Follow your domain registrar's guide to changing your domain's nameservers (for example, here is [Namecheap's guide](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain/)). Change them to the ones Vercel shows you in your Domain settings page. It may take a few minutes or a few hours for Vercel to verify the changes. A successfully set up domain should look something like this, with blue checkmarks to signify Vercel has verified your domain is using their nameservers:
+
+![a successfully set up Domains settings page](https://github.com/user-attachments/assets/43ead008-3be8-41d3-87ee-8ac5ea7612dc)
+
+You can more domains if you'd like, just remember you need to add two entries (the domain, and the subdomain wildcard) and change the domain to use Vercel nameservers.
