@@ -46,13 +46,13 @@ Click the "Add Domain" button on the right. Leave "Connect to an environment: Pr
 
 You should see something like this:
 
-![the domain settings page pending nameserver verification](https://github.com/user-attachments/assets/33b67e90-6d31-4368-862c-da7b8629e2c6)
+![the domain settings page pending nameserver verification](https://github.com/user-attachments/assets/51b259cb-08fa-4295-9be3-f1aad0cb3f80)
 
 As mentioned at the beginning of the guide, **you will need to use Vercel's nameservers for the domain you're setting up for this project**. This lets this project respond to Bluesky's requests to verify that a handle is under a domain. If you've set up any custom DNS records in your domain's registrar (MX records, CNAMEs, custom Minecraft ips, etc.) take note of them so you can recreate them in Vercel's DNS Records editor (found in the "Domains" tab on your team's dashboard home).
 
 Follow your domain registrar's guide to changing your domain's nameservers (for example, here is [Namecheap's guide](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain/)). Change them to the ones Vercel shows you in your Domain settings page. It may take a few minutes or a few hours for Vercel to verify the changes. A successfully set up domain should look something like this, with blue checkmarks to signify that Vercel has verified your domain is using their nameservers:
 
-![a successfully set up Domains settings page](https://github.com/user-attachments/assets/43ead008-3be8-41d3-87ee-8ac5ea7612dc)
+![a successfully set up Domains settings page](https://github.com/user-attachments/assets/6bd817f9-15d0-4668-8a8b-01d570155cda)
 
 You can add more domains if you'd like, just remember you need to add two entries (the domain and the subdomain wildcard) along with changing the domain to use Vercel nameservers.
 
