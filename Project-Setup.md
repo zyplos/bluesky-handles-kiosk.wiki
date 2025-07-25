@@ -1,14 +1,14 @@
 If you'd like to set this project up for your own domains, you'll first need a PostgreSQL server set up, secured, and ready to take remote connections. This guide **will not** cover how to set up a PostgreSQL server. The rest of the things we'll need, we'll go through step by step.
 
 > [!IMPORTANT]
-> Part of this guide will be importing your domain to use on Vercel. It will require changing your domain's nameservers to allow Vercel to capture all subdomain traffic on your domain, letting this project respond to Bluesky's request to verify that a handle actually belongs to a domain its under.
+> Part of this guide will be changing your domain's nameservers to Vercel's nameservers. This allows Vercel to capture all subdomain traffic on your domain, letting this project respond to Bluesky's request to verify that a handle actually belongs to a domain its under.
 >
 > You can recreate your domain's DNS records in Vercel's DNS Records editor, but if this is a dealbreaker, you can deploy this project on your own infrastructure. Just make sure your nginx or Apache config is set up so that this project can capture subdomain requests and can respond to things needed by [`./middleware.ts`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/middleware.ts).
 
 This guide will go through the following things that are required:
 - Creating an application in the Discord Developer Portal
 - Deploying this project to Vercel
-- Importing domains to Vercel
+- Adding domains to Vercel
 - Configuring this project to work with your domains
 - Enabling analytics
 - Customizing the theme and landing page
@@ -34,7 +34,7 @@ You'll be asked to create a new git repository for your deployment. This will be
 
 ![a successfully created Vercel deployment](https://github.com/user-attachments/assets/ad681df6-cdfd-421b-8f13-8795a62ee113)
 
-## Importing domains to Vercel
+## Adding domains to Vercel
 
 If you're still on the previous page, click "Add Domain" to be taken to the domains your Vercel deployment is associated with. Otherwise, find the project you just deployed by going to your team's dashboard. Click on it and click "Settings" at the end of the top navbar tabs. Click "Domains" on the left sidebar. You should see something like this:
 
