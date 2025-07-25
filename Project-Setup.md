@@ -10,6 +10,8 @@ This guide will go through the following things that are required:
 - Deploying this project to Vercel
 - Importing domains to Vercel
 - Configuring bluesky-handles-kiosk to work with your domains
+- Enabling analytics
+- Customizing the theme and landing page
 
 ## Creating an application in the Discord Developer Portal
 
@@ -54,7 +56,7 @@ Follow your domain registrar's guide to changing your domain's nameservers (for 
 
 You can more domains if you'd like, just remember you need to add two entries (the domain, and the subdomain wildcard) and change the domain to use Vercel nameservers.
 
-# Configuring this project to work with your domains
+## Configuring this project to work with your domains
 
 This section will go through configuring this project to use your PostgreSQL database and Discord OAuth application. In your Vercel project's Settings page, click "Environment Variables" on the left sidebar.
 
@@ -66,8 +68,35 @@ You should see something like this with the exact keys, but different values bas
 
 Click "Save". You should see your keys get saved and your values get redacted. Click the eye icon to reveal the values. Make sure they're correct! 
 
-At the bottom left, you might see a prompt asking you to redeploy your project.
+You now need to redeploy the project for changes to take effect. At the bottom left, you might see a prompt asking you to redeploy your project.
 
 ![saved keys and a blue prompt asking to redeploy project](https://github.com/user-attachments/assets/fb645eb4-d713-42a0-8a84-5037667ee0f5)
 
+If you don't see this prompt or you clicked off the page, you can redeploy from the "Deployments" tab at the top navbar. Click the three dots next to your "Current" production deployment and click "Redeploy."
 
+> [!WARNING]
+> Make sure you are redeploying to a "Production" deployment. Preview deployments won't deploy the project to the domain you've set up (unless you've configured it to do so).
+
+![deployments tab](https://github.com/user-attachments/assets/60252901-a809-4b8c-be97-32be04a5c38c)
+
+You'll see a prompt asking you to redeploy. Vercel will tell you what domains it is about to redeploy to. Check that everything's in order. If everything seems fine, click "Redeploy."
+
+Once the new deployment is done, visit the domain you've set up. You should see a landing page like the following:
+
+![the landing page once its all configured](https://github.com/user-attachments/assets/4f0dd627-54a7-4e02-96f7-1f0897fda65a)
+
+Users should be able to sign in now and claim handles. Should any errors arise, check that:
+
+- you've configured your PostgreSQL server to correctly respond to remote connections
+- the credentials for your PostgreSQL server and Discord application are set correctly in your Environment Variables
+- you've correctly setup domains in your project settings
+
+You can check the "Logs" tab at the top and monitor for any errors to help debug any problems.
+
+## Enabling analytics
+
+This project comes with Vercel Analytics if you'd like to monitor usage of your site. It is disabled by default. If you'd like to enable it, go to the "Analytics" tab at the top navbar.
+
+## Customizing the theme and landing page
+
+If you'd like to customize how the site looks, go to the [Customization page](https://github.com/zyplos/bluesky-handles-kiosk/wiki/Customization) on this wiki.
