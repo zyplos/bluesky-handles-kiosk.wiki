@@ -1,21 +1,21 @@
-If you'd like to set this project up for your own domains, you'll first need a PostgreSQL server set up, secured, and ready to take remote connections. The rest of the things we'll need, we'll go through step by step.
+If you'd like to set this project up for your own domains, you'll first need a PostgreSQL server set up, secured, and ready to take remote connections. This guide **will not** cover how to set up a PostgreSQL server. The rest of the things we'll need, we'll go through step by step.
 
 > [!IMPORTANT]
 > Part of this guide will be importing your domain to use on Vercel. It will require changing your domain's nameservers to allow Vercel to capture all subdomain traffic on your domain, letting this project respond to Bluesky's request to verify that a handle actually belongs to a domain its under.
 >
-> You can recreate your domain's DNS records in Vercel's DNS Records editor, but if this is a dealbreaker, you can deploy this project on your own infrastructure. Just make sure your nginx or Apache config is set so that this project can capture subdomain requests and can respond to things needed by [`./middleware.ts`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/middleware.ts).
+> You can recreate your domain's DNS records in Vercel's DNS Records editor, but if this is a dealbreaker, you can deploy this project on your own infrastructure. Just make sure your nginx or Apache config is set up so that this project can capture subdomain requests and can respond to things needed by [`./middleware.ts`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/middleware.ts).
 
 This guide will go through the following things that are required:
 - Creating an application in the Discord Developer Portal
 - Deploying this project to Vercel
 - Importing domains to Vercel
-- Configuring bluesky-handles-kiosk to work with your domains
+- Configuring this project to work with your domains
 - Enabling analytics
 - Customizing the theme and landing page
 
 ## Creating an application in the Discord Developer Portal
 
-You'll need to create an application in the Discord Developer Portal so we can let users their Discord accounts to sign in. Visit https://discord.com/developers/applications and click "New Application" at the top right. Give it a name (keeping in mind that users logging in will see it) and assign in under a team if you're in an organization. Once created, you'll be taken to a new screen where you can give your application an icon if you'd like (which users will also see). There is a premade [`./icon.png`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/icon.png) if you'd like to use that.
+You'll need to create an application in the Discord Developer Portal so we can let users use their Discord accounts to sign in. Visit https://discord.com/developers/applications and click "New Application" at the top right. Give it a name (keeping in mind that users logging in will see it) and assign it under a team if you're in an organization. Once created, you'll be taken to a new screen where you can give your application an icon if you'd like (which users will also see). There is a premade [`./icon.png`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/icon.png) image if you'd like to use that.
 
 Click **OAuth** on the sidebar. Note down the **Client ID** somewhere. Under **Client Secret**, click "Reset Secret" to generate a new client secret. Note it down, you won't be able to see it again!
 
@@ -50,21 +50,24 @@ You should see something like this:
 
 As mentioned at the beginning of the guide, **you will need to use Vercel's nameservers for the domain you're setting up for this project**. This lets this project respond to Bluesky's requests to verify that a handle is under a domain. If you've set up any custom DNS records in your domain's registrar (MX records, CNAMEs, custom Minecraft ips, etc.) take note of them so you can recreate them in Vercel's DNS Records editor (found in the "Domains" tab on your team's dashboard home).
 
-Follow your domain registrar's guide to changing your domain's nameservers (for example, here is [Namecheap's guide](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain/)). Change them to the ones Vercel shows you in your Domain settings page. It may take a few minutes or a few hours for Vercel to verify the changes. A successfully set up domain should look something like this, with blue checkmarks to signify Vercel has verified your domain is using their nameservers:
+Follow your domain registrar's guide to changing your domain's nameservers (for example, here is [Namecheap's guide](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain/)). Change them to the ones Vercel shows you in your Domain settings page. It may take a few minutes or a few hours for Vercel to verify the changes. A successfully set up domain should look something like this, with blue checkmarks to signify that Vercel has verified your domain is using their nameservers:
 
 ![a successfully set up Domains settings page](https://github.com/user-attachments/assets/43ead008-3be8-41d3-87ee-8ac5ea7612dc)
 
-You can more domains if you'd like, just remember you need to add two entries (the domain, and the subdomain wildcard) and change the domain to use Vercel nameservers.
+You can add more domains if you'd like, just remember you need to add two entries (the domain and the subdomain wildcard) along with changing the domain to use Vercel nameservers.
 
 ## Configuring this project to work with your domains
 
 This section will go through configuring this project to use your PostgreSQL database and Discord OAuth application. In your Vercel project's Settings page, click "Environment Variables" on the left sidebar.
 
-You will need to look at this project's [`.env.example file`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/.env.example) to see what keys and values you need to put into Vercel's "Environment Variables" page. Click the "Add Another" button below the row of textboxes to add all the required keys.
+You will need to look at this project's [`.env.example`](https://github.com/zyplos/bluesky-handles-kiosk/blob/main/.env.example) file to see what keys and values you need to put into Vercel's "Environment Variables" page. Click the "Add Another" button below the row of textboxes to add all the required keys.
 
 You should see something like this with the exact keys, but different values based on your own PostgreSQL server and Discord application credentials:
 
 ![the new environment variables panel before saving](https://github.com/user-attachments/assets/7639a7c4-229c-4b1c-8858-4db57f3b34f3)
+
+> [!NOTE]
+> Vercel adds a little gray tab in spaces to make it obvious that the value contains a space. If you're adding multiple domains in the HOSTNAMES key, make sure each domain is separated by a space and **not** an underscore.
 
 Click "Save". You should see your keys get saved and your values get redacted. Click the eye icon to reveal the values. Make sure they're correct! 
 
@@ -91,7 +94,7 @@ Users should be able to sign in now and claim handles. Should any errors arise, 
 - the credentials for your PostgreSQL server and Discord application are set correctly in your Environment Variables
 - you've correctly setup domains in your project settings
 
-You can check the "Logs" tab at the top and monitor for any errors to help debug any problems.
+You can check the "Logs" tab at the top and monitor for any errors to help debug any problems. If you change your environment variables, remember to redeploy for your changes to take effect.
 
 ## Enabling analytics
 
@@ -99,4 +102,4 @@ This project comes with Vercel Analytics if you'd like to monitor usage of your 
 
 ## Customizing the theme and landing page
 
-If you'd like to customize how the site looks, go to the [Customization page](https://github.com/zyplos/bluesky-handles-kiosk/wiki/Customization) on this wiki.
+If you'd like to customize how the site looks, go to the [Customization page](https://github.com/zyplos/bluesky-handles-kiosk/wiki/Customization) for instructions on how to do this.
