@@ -32,7 +32,7 @@ For easy setup, this project was made to be deployed on Vercel. You can quickly 
 
 You'll be asked to create a new git repository for your deployment. This will be useful if you'd like to customize the look of this project later. Give your new repo a descriptive name and choose a Vercel Team to deploy the project under. Click "Create" and you should see Vercel start to build and deploy the project. Once Vercel's done, you should see a preview of the site. It should show "not configured!" as we haven't configured the project yet. Before we do, we'll need to add the custom domains we want to our Vercel project.
 
-![a successfully created Vercel deployment](https://github.com/user-attachments/assets/3067b988-b48a-4163-bb5c-548910769866)
+![a successfully created Vercel deployment](https://github.com/user-attachments/assets/ad681df6-cdfd-421b-8f13-8795a62ee113)
 
 ## Importing domains to Vercel
 
